@@ -6,117 +6,137 @@
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-purchase-order")
   (:iri-base "https://itonami.cloud/ns/purchase-order-supply-chain#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
   (class :purchase-order-supply-chain/PurchaseOrder
     (:extends [:kotoba/Resource])
-    (:implements [:purchase-order-supply-chain/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :purchase-order-supply-chain/entityId)
     (:required [:purchase-order-supply-chain/entityId :purchase-order-supply-chain/orderNumber :purchase-order-supply-chain/status :purchase-order-supply-chain/totalAmount :purchase-order-supply-chain/currencyCode :purchase-order-supply-chain/isApproved])
-    (:invariant "A PurchaseOrder must transition through states (draft → pending-approval → approved → fulfilled) in strict sequence; no state may be skipped")
-    (:meaning "governs"))
-
-  (class :purchase-order-supply-chain/Supplier
-    (:extends [:kotoba/Resource])
-    (:implements [:purchase-order-supply-chain/DomainGovernedArtifact])
-    (:primary-key :purchase-order-supply-chain/entityId)
-    (:required [:purchase-order-supply-chain/entityId :purchase-order-supply-chain/supplierCode :purchase-order-supply-chain/supplierName :purchase-order-supply-chain/contactEmail :purchase-order-supply-chain/isActive :purchase-order-supply-chain/registeredAt])
-    (:invariant "A Supplier may only be assigned to a PurchaseOrder if isActive is true and the associated SupplierRegistration has isVerified set to true.")
-    (:meaning "constrains"))
+    (:invariant "A PurchaseOrder must transition through draft → submitted → approved|rejected → fulfilled in strict order; no backward transitions are permi")
+    (:meaning "governed-state-machine"))
 
   (class :purchase-order-supply-chain/OrderLineItem
     (:extends [:kotoba/Resource])
-    (:implements [:purchase-order-supply-chain/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :purchase-order-supply-chain/entityId)
     (:required [:purchase-order-supply-chain/entityId :purchase-order-supply-chain/lineNumber :purchase-order-supply-chain/productName :purchase-order-supply-chain/quantity :purchase-order-supply-chain/unitPrice :purchase-order-supply-chain/lineTotal])
-    (:invariant "The sum of all OrderLineItem.lineTotal values within a PurchaseOrder must equal the PurchaseOrder.totalAmount; any discrepancy triggers a va")
-    (:meaning "invariant"))
+    (:invariant "A PurchaseOrder cannot be approved unless its associated Supplier has complianceStatus equal to 'verified' and isCompliant is true.")
+    (:meaning "admission-control"))
 
-  (class :purchase-order-supply-chain/GoodsReceipt
+  (class :purchase-order-supply-chain/Supplier
     (:extends [:kotoba/Resource])
-    (:implements [:purchase-order-supply-chain/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :purchase-order-supply-chain/entityId)
-    (:required [:purchase-order-supply-chain/entityId :purchase-order-supply-chain/receiptNumber :purchase-order-supply-chain/receivedAt :purchase-order-supply-chain/receivedQuantity :purchase-order-supply-chain/isComplete :purchase-order-supply-chain/inspectionResult])
-    (:invariant "A GoodsReceipt.isComplete may only be set to true when receivedQuantity equals or exceeds the sum of quantities across all OrderLineItems in")
-    (:meaning "governs"))
-
-  (class :purchase-order-supply-chain/ApprovalRequest
-    (:extends [:kotoba/Resource])
-    (:implements [:purchase-order-supply-chain/DomainGovernedArtifact])
-    (:primary-key :purchase-order-supply-chain/entityId)
-    (:required [:purchase-order-supply-chain/entityId :purchase-order-supply-chain/requestedBy :purchase-order-supply-chain/approvedBy :purchase-order-supply-chain/decision :purchase-order-supply-chain/decisionAt :purchase-order-supply-chain/isUrgent])
-    (:invariant "An ApprovalRequest.decision may only be set to 'approved' when approvedBy is non-null and the approver holds sufficient authority for the Pu")
-    (:meaning "constrains"))
+    (:required [:purchase-order-supply-chain/entityId :purchase-order-supply-chain/supplierName :purchase-order-supply-chain/supplierCode :purchase-order-supply-chain/complianceStatus :purchase-order-supply-chain/isCompliant :purchase-order-supply-chain/registeredAt])
+    (:invariant "An ApprovalRequest must be decided by a distinct identity from requestedBy; self-approval is prohibited.")
+    (:meaning "authorization-boundary"))
 
   (class :purchase-order-supply-chain/SupplierRegistration
     (:extends [:kotoba/Resource])
-    (:implements [:purchase-order-supply-chain/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :purchase-order-supply-chain/entityId)
-    (:required [:purchase-order-supply-chain/entityId :purchase-order-supply-chain/registrationDate :purchase-order-supply-chain/complianceStatus :purchase-order-supply-chain/taxIdNumber :purchase-order-supply-chain/isVerified])
-    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "A registration record capturing the onboarding process for a new supplier into the supply chain."))
+    (:required [:purchase-order-supply-chain/entityId :purchase-order-supply-chain/registrationNumber :purchase-order-supply-chain/submittedAt :purchase-order-supply-chain/reviewStatus :purchase-order-supply-chain/contactEmail])
+    (:invariant "The sum of quantityReceived across all GoodsReceipts linked to a PurchaseOrder must not exceed the total ordered quantity across all OrderLi")
+    (:meaning "fulfillment-integrity"))
 
-  (relation :purchase-order-supply-chain/purchaseOrderContainsLineItem
+  (class :purchase-order-supply-chain/ApprovalRequest
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :purchase-order-supply-chain/entityId)
+    (:required [:purchase-order-supply-chain/entityId :purchase-order-supply-chain/requestNumber :purchase-order-supply-chain/requestedBy :purchase-order-supply-chain/decisionStatus :purchase-order-supply-chain/submittedAt :purchase-order-supply-chain/decidedAt])
+    (:invariant "Any action targeting a PurchaseOrder with egressPermitted set to false must be rejected with an explicit policy violation before execution.")
+    (:meaning "security-boundary"))
+
+  (class :purchase-order-supply-chain/GoodsReceipt
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :purchase-order-supply-chain/entityId)
+    (:required [:purchase-order-supply-chain/entityId :purchase-order-supply-chain/receiptNumber :purchase-order-supply-chain/receivedAt :purchase-order-supply-chain/quantityReceived :purchase-order-supply-chain/isComplete])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A record documenting the receipt of goods against a purchase order."))
+
+  (relation :purchase-order-supply-chain/orderContainsLineItem
     (:from :purchase-order-supply-chain/PurchaseOrder)
     (:to :purchase-order-supply-chain/OrderLineItem)
     (:foreign-key :purchase-order-supply-chain/entityId))
 
-  (relation :purchase-order-supply-chain/purchaseOrderAssignedToSupplier
+  (relation :purchase-order-supply-chain/orderFulfilledBySupplier
     (:from :purchase-order-supply-chain/PurchaseOrder)
     (:to :purchase-order-supply-chain/Supplier)
     (:foreign-key :purchase-order-supply-chain/entityId))
 
-  (relation :purchase-order-supply-chain/goodsReceiptFulfillsOrder
-    (:from :purchase-order-supply-chain/GoodsReceipt)
-    (:to :purchase-order-supply-chain/PurchaseOrder)
+  (relation :purchase-order-supply-chain/orderHasApprovalRequest
+    (:from :purchase-order-supply-chain/PurchaseOrder)
+    (:to :purchase-order-supply-chain/ApprovalRequest)
     (:foreign-key :purchase-order-supply-chain/entityId))
 
-  (relation :purchase-order-supply-chain/approvalRequestForOrder
-    (:from :purchase-order-supply-chain/ApprovalRequest)
-    (:to :purchase-order-supply-chain/PurchaseOrder)
+  (relation :purchase-order-supply-chain/supplierHasRegistration
+    (:from :purchase-order-supply-chain/Supplier)
+    (:to :purchase-order-supply-chain/SupplierRegistration)
     (:foreign-key :purchase-order-supply-chain/entityId))
 
-  (relation :purchase-order-supply-chain/supplierRegistrationCreatesSupplier
-    (:from :purchase-order-supply-chain/SupplierRegistration)
-    (:to :purchase-order-supply-chain/Supplier)
+  (relation :purchase-order-supply-chain/orderReceivedGoods
+    (:from :purchase-order-supply-chain/PurchaseOrder)
+    (:to :purchase-order-supply-chain/GoodsReceipt)
     (:foreign-key :purchase-order-supply-chain/entityId))
+
+  (cross-relation :purchase-order-supply-chain/purchaseOrderSupplyChainToRepositoryAnchor
+    (:from :purchase-order-supply-chain/PurchaseOrder)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :purchase-order-supply-chain/repositoryAnchorId))
+
+  (cross-relation :purchase-order-supply-chain/purchaseOrderSupplyChainToCanonicalParent
+    (:from :purchase-order-supply-chain/PurchaseOrder)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :purchase-order-supply-chain/canonicalTargetId))
 
   (action :purchase-order-supply-chain/create-purchase-order
     (:target :purchase-order-supply-chain/PurchaseOrder)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Creates a new purchase order record with initial draft status and assigns line items."))
-
-  (action :purchase-order-supply-chain/approve-purchase-order
-    (:target :purchase-order-supply-chain/PurchaseOrder)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Transitions a purchase order from pending-approval to approved status, recording the approver identity."))
-
-  (action :purchase-order-supply-chain/register-supplier
-    (:target :purchase-order-supply-chain/Supplier)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Registers a new supplier entity into the supply chain with compliance verification tracking."))
-
-  (action :purchase-order-supply-chain/record-goods-receipt
-    (:target :purchase-order-supply-chain/GoodsReceipt)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Logs the physical receipt of goods against a purchase order, including quantity and inspection results."))
+    (:meaning "Creates a new purchase order with initial line items and sets status to draft."))
 
   (action :purchase-order-supply-chain/submit-approval-request
     (:target :purchase-order-supply-chain/ApprovalRequest)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Submits a purchase order for approval workflow, routing it to the designated approver."))
+    (:meaning "Submits an approval request for a purchase order requiring authorization from a designated approver."))
 
-  (action :purchase-order-supply-chain/verify-supplier-compliance
+  (action :purchase-order-supply-chain/approve-purchase-order
+    (:target :purchase-order-supply-chain/PurchaseOrder)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Approves a purchase order that has a pending approval request, transitioning its status to approved."))
+
+  (action :purchase-order-supply-chain/register-supplier
     (:target :purchase-order-supply-chain/SupplierRegistration)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Initiates or completes the compliance verification process for a supplier registration."))
+    (:meaning "Registers a new supplier entity and initiates the compliance verification workflow."))
+
+  (action :purchase-order-supply-chain/verify-supplier-compliance
+    (:target :purchase-order-supply-chain/Supplier)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Executes compliance verification checks against a registered supplier and updates compliance status."))
+
+  (action :purchase-order-supply-chain/record-goods-receipt
+    (:target :purchase-order-supply-chain/GoodsReceipt)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records the receipt of goods against a purchase order, updating fulfillment tracking."))
 
 )

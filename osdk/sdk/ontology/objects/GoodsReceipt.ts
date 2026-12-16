@@ -17,24 +17,32 @@ import type {
 
 export namespace GoodsReceipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'inspectionResult'
     | 'isComplete'
+    | 'ontologyVerificationState'
+    | 'quantityReceived'
     | 'receiptNumber'
     | 'receivedAt'
-    | 'receivedQuantity'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly fulfilledOrders: PurchaseOrder.ObjectSet;
+    readonly sourceOrder: $SingleLinkAccessor<PurchaseOrder>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -68,15 +76,21 @@ export namespace GoodsReceipt {
     /**
      *   property status: active
      *
-     *   display name: 'InspectionResult'
-     */
-    readonly inspectionResult: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'IsComplete'
      */
     readonly isComplete: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'QuantityReceived'
+     */
+    readonly quantityReceived: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -92,9 +106,9 @@ export namespace GoodsReceipt {
     /**
      *   property status: active
      *
-     *   display name: 'ReceivedQuantity'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly receivedQuantity: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +151,7 @@ export interface GoodsReceipt extends $ObjectTypeDefinition {
     strictProps: GoodsReceipt.StrictProps;
     requiredProps: 'entityId';
     apiName: 'GoodsReceipt';
-    description: 'A record documenting the receipt of goods from a supplier against a purchase order.';
+    description: 'A record documenting the receipt of goods against a purchase order.';
     displayName: 'Goods Receipt';
     icon: {
       type: 'blueprint';
@@ -146,18 +160,24 @@ export interface GoodsReceipt extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      fulfilledOrders: $ObjectMetadata.Link<PurchaseOrder, true>;
+      sourceOrder: $ObjectMetadata.Link<PurchaseOrder, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,15 +211,21 @@ export interface GoodsReceipt extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'InspectionResult'
-       */
-      inspectionResult: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'IsComplete'
        */
       isComplete: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'QuantityReceived'
+       */
+      quantityReceived: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -215,9 +241,9 @@ export interface GoodsReceipt extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ReceivedQuantity'
+       *   display name: 'RepositoryAnchorId'
        */
-      receivedQuantity: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

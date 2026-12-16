@@ -2,7 +2,7 @@
   "actionTypes": {
     "approve-purchase-order": {
       "apiName": "approve-purchase-order",
-      "description": "Transitions a purchase order from pending-approval to approved status, recording the approver identity.",
+      "description": "Approves a purchase order that has a pending approval request, transitioning its status to approved.",
       "displayName": "Approve Purchase Order",
       "operations": [
         {
@@ -11,6 +11,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -118,6 +127,15 @@
           "required": false,
           "typeClasses": []
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
         "orderNumber": {
           "dataType": {
             "type": "string"
@@ -125,6 +143,15 @@
           "description": "",
           "displayName": "OrderNumber",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "status": {
@@ -169,7 +196,7 @@
     },
     "create-purchase-order": {
       "apiName": "create-purchase-order",
-      "description": "Creates a new purchase order record with initial draft status and assigns line items.",
+      "description": "Creates a new purchase order with initial line items and sets status to draft.",
       "displayName": "Create Purchase Order",
       "operations": [
         {
@@ -178,6 +205,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -285,6 +321,15 @@
           "required": false,
           "typeClasses": []
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
         "orderNumber": {
           "dataType": {
             "type": "string"
@@ -292,6 +337,15 @@
           "description": "",
           "displayName": "OrderNumber",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "status": {
@@ -336,7 +390,7 @@
     },
     "record-goods-receipt": {
       "apiName": "record-goods-receipt",
-      "description": "Logs the physical receipt of goods against a purchase order, including quantity and inspection results.",
+      "description": "Records the receipt of goods against a purchase order, updating fulfillment tracking.",
       "displayName": "Record Goods Receipt",
       "operations": [
         {
@@ -345,6 +399,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -434,15 +497,6 @@
             }
           }
         },
-        "inspectionResult": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "InspectionResult",
-          "required": false,
-          "typeClasses": []
-        },
         "isComplete": {
           "dataType": {
             "type": "boolean"
@@ -450,6 +504,24 @@
           "description": "",
           "displayName": "IsComplete",
           "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "quantityReceived": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "QuantityReceived",
+          "required": true,
           "typeClasses": []
         },
         "receiptNumber": {
@@ -470,13 +542,13 @@
           "required": true,
           "typeClasses": []
         },
-        "receivedQuantity": {
+        "repositoryAnchorId": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "ReceivedQuantity",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -503,22 +575,31 @@
     },
     "register-supplier": {
       "apiName": "register-supplier",
-      "description": "Registers a new supplier entity into the supply chain with compliance verification tracking.",
+      "description": "Registers a new supplier entity and initiates the compliance verification workflow.",
       "displayName": "Register Supplier",
       "operations": [
         {
-          "objectTypeApiName": "Supplier",
+          "objectTypeApiName": "SupplierRegistration",
           "type": "createObject"
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "contactEmail": {
           "dataType": {
             "type": "string"
           },
           "description": "",
           "displayName": "ContactEmail",
-          "required": true,
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -610,39 +691,48 @@
             }
           }
         },
-        "isActive": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "IsActive",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "registeredAt": {
+        "registrationNumber": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RegistrationNumber",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "reviewStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ReviewStatus",
+          "required": true,
+          "typeClasses": []
+        },
+        "submittedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "RegisteredAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "supplierCode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "SupplierCode",
-          "required": true,
-          "typeClasses": []
-        },
-        "supplierName": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "SupplierName",
+          "displayName": "SubmittedAt",
           "required": true,
           "typeClasses": []
         },
@@ -670,7 +760,7 @@
     },
     "submit-approval-request": {
       "apiName": "submit-approval-request",
-      "description": "Submits a purchase order for approval workflow, routing it to the designated approver.",
+      "description": "Submits an approval request for a purchase order requiring authorization from a designated approver.",
       "displayName": "Submit Approval Request",
       "operations": [
         {
@@ -679,13 +769,13 @@
         }
       ],
       "parameters": {
-        "approvedBy": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ApprovedBy",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -697,22 +787,22 @@
           "required": true,
           "typeClasses": []
         },
-        "decision": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "Decision",
-          "required": true,
-          "typeClasses": []
-        },
-        "decisionAt": {
+        "decidedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "DecisionAt",
+          "displayName": "DecidedAt",
           "required": false,
+          "typeClasses": []
+        },
+        "decisionStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "DecisionStatus",
+          "required": true,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -795,13 +885,31 @@
             }
           }
         },
-        "isUrgent": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "IsUrgent",
+          "displayName": "OntologyVerificationState",
           "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "requestNumber": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RequestNumber",
+          "required": true,
           "typeClasses": []
         },
         "requestedBy": {
@@ -811,6 +919,15 @@
           "description": "",
           "displayName": "RequestedBy",
           "required": true,
+          "typeClasses": []
+        },
+        "submittedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "SubmittedAt",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -837,15 +954,24 @@
     },
     "verify-supplier-compliance": {
       "apiName": "verify-supplier-compliance",
-      "description": "Initiates or completes the compliance verification process for a supplier registration.",
+      "description": "Executes compliance verification checks against a registered supplier and updates compliance status.",
       "displayName": "Verify Supplier Compliance",
       "operations": [
         {
-          "objectTypeApiName": "SupplierRegistration",
+          "objectTypeApiName": "Supplier",
           "type": "createObject"
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "complianceStatus": {
           "dataType": {
             "type": "string"
@@ -944,30 +1070,57 @@
             }
           }
         },
-        "isVerified": {
+        "isCompliant": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsVerified",
+          "displayName": "IsCompliant",
           "required": false,
           "typeClasses": []
         },
-        "registrationDate": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "RegistrationDate",
-          "required": true,
-          "typeClasses": []
-        },
-        "taxIdNumber": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "TaxIdNumber",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "registeredAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "RegisteredAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "supplierCode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SupplierCode",
+          "required": true,
+          "typeClasses": []
+        },
+        "supplierName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SupplierName",
           "required": true,
           "typeClasses": []
         },
@@ -996,117 +1149,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-purchase-order under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "ApprovalRequest": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1115,10 +1260,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "approvalRequests",
-          "cardinality": "MANY",
-          "displayName": "approvalRequests",
-          "linkTypeRid": "ri.ApprovalRequest.approval-request-for-order.PurchaseOrder",
+          "apiName": "relatedOrder",
+          "cardinality": "ONE",
+          "displayName": "relatedOrder",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.PurchaseOrder.order-has-approval-request.ApprovalRequest",
           "objectTypeApiName": "PurchaseOrder",
           "status": "ACTIVE"
         }
@@ -1127,7 +1273,7 @@
         "aliases": [],
         "apiName": "ApprovalRequest",
         "datasources": [],
-        "description": "An approval workflow record that tracks the authorization state of a purchase order.",
+        "description": "An approval workflow request associated with a purchase order requiring authorization.",
         "displayName": "Approval Request",
         "icon": {
           "color": "#2D72D2",
@@ -1137,12 +1283,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "approvedBy": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ApprovedBy",
-            "rid": "ri.ApprovalRequest.approvedBy",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ApprovalRequest.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1161,24 +1307,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "decision": {
+          "decidedAt": {
             "dataType": {
-              "type": "string"
+              "type": "timestamp"
             },
-            "displayName": "Decision",
-            "rid": "ri.ApprovalRequest.decision",
+            "displayName": "DecidedAt",
+            "rid": "ri.ApprovalRequest.decidedAt",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "decisionAt": {
+          "decisionStatus": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "DecisionAt",
-            "rid": "ri.ApprovalRequest.decisionAt",
+            "displayName": "DecisionStatus",
+            "rid": "ri.ApprovalRequest.decisionStatus",
             "status": {
               "type": "active"
             },
@@ -1233,12 +1379,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isUrgent": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsUrgent",
-            "rid": "ri.ApprovalRequest.isUrgent",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ApprovalRequest.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ApprovalRequest.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "requestNumber": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RequestNumber",
+            "rid": "ri.ApprovalRequest.requestNumber",
             "status": {
               "type": "active"
             },
@@ -1251,6 +1421,18 @@
             },
             "displayName": "RequestedBy",
             "rid": "ri.ApprovalRequest.requestedBy",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "submittedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "SubmittedAt",
+            "rid": "ri.ApprovalRequest.submittedAt",
             "status": {
               "type": "active"
             },
@@ -1291,7 +1473,7 @@
     "GoodsReceipt": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1300,10 +1482,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "fulfilledOrders",
-          "cardinality": "MANY",
-          "displayName": "fulfilledOrders",
-          "linkTypeRid": "ri.GoodsReceipt.goods-receipt-fulfills-order.PurchaseOrder",
+          "apiName": "sourceOrder",
+          "cardinality": "ONE",
+          "displayName": "sourceOrder",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.PurchaseOrder.order-received-goods.GoodsReceipt",
           "objectTypeApiName": "PurchaseOrder",
           "status": "ACTIVE"
         }
@@ -1312,7 +1495,7 @@
         "aliases": [],
         "apiName": "GoodsReceipt",
         "datasources": [],
-        "description": "A record documenting the receipt of goods from a supplier against a purchase order.",
+        "description": "A record documenting the receipt of goods against a purchase order.",
         "displayName": "Goods Receipt",
         "icon": {
           "color": "#2D72D2",
@@ -1322,6 +1505,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.GoodsReceipt.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1382,24 +1577,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "inspectionResult": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "InspectionResult",
-            "rid": "ri.GoodsReceipt.inspectionResult",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "isComplete": {
             "dataType": {
               "type": "boolean"
             },
             "displayName": "IsComplete",
             "rid": "ri.GoodsReceipt.isComplete",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.GoodsReceipt.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "quantityReceived": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "QuantityReceived",
+            "rid": "ri.GoodsReceipt.quantityReceived",
             "status": {
               "type": "active"
             },
@@ -1430,12 +1637,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "receivedQuantity": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "ReceivedQuantity",
-            "rid": "ri.GoodsReceipt.receivedQuantity",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.GoodsReceipt.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1476,7 +1683,7 @@
     "OrderLineItem": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1489,7 +1696,7 @@
           "cardinality": "ONE",
           "displayName": "parentOrder",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.PurchaseOrder.purchase-order-contains-line-item.OrderLineItem",
+          "linkTypeRid": "ri.PurchaseOrder.order-contains-line-item.OrderLineItem",
           "objectTypeApiName": "PurchaseOrder",
           "status": "ACTIVE"
         }
@@ -1498,7 +1705,7 @@
         "aliases": [],
         "apiName": "OrderLineItem",
         "datasources": [],
-        "description": "An individual line item within a purchase order, specifying a particular product or service with quantity and pricing.",
+        "description": "A single line item within a purchase order specifying quantity, unit price, and product details.",
         "displayName": "Order Line Item",
         "icon": {
           "color": "#2D72D2",
@@ -1508,6 +1715,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.OrderLineItem.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1592,6 +1811,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.OrderLineItem.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "productName": {
             "dataType": {
               "type": "string"
@@ -1610,6 +1841,18 @@
             },
             "displayName": "Quantity",
             "rid": "ri.OrderLineItem.quantity",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.OrderLineItem.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1662,7 +1905,7 @@
     "PurchaseOrder": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1674,34 +1917,50 @@
           "apiName": "lineItems",
           "cardinality": "MANY",
           "displayName": "lineItems",
-          "linkTypeRid": "ri.PurchaseOrder.purchase-order-contains-line-item.OrderLineItem",
+          "linkTypeRid": "ri.PurchaseOrder.order-contains-line-item.OrderLineItem",
           "objectTypeApiName": "OrderLineItem",
           "status": "ACTIVE"
         },
         {
-          "apiName": "suppliers",
+          "apiName": "fulfilledOrders",
           "cardinality": "MANY",
-          "displayName": "suppliers",
-          "linkTypeRid": "ri.PurchaseOrder.purchase-order-assigned-to-supplier.Supplier",
+          "displayName": "fulfilledOrders",
+          "linkTypeRid": "ri.PurchaseOrder.order-fulfilled-by-supplier.Supplier",
           "objectTypeApiName": "Supplier",
           "status": "ACTIVE"
         },
         {
-          "apiName": "receipts",
-          "cardinality": "ONE",
-          "displayName": "receipts",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.GoodsReceipt.goods-receipt-fulfills-order.PurchaseOrder",
+          "apiName": "approvalRequests",
+          "cardinality": "MANY",
+          "displayName": "approvalRequests",
+          "linkTypeRid": "ri.PurchaseOrder.order-has-approval-request.ApprovalRequest",
+          "objectTypeApiName": "ApprovalRequest",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "goodsReceipts",
+          "cardinality": "MANY",
+          "displayName": "goodsReceipts",
+          "linkTypeRid": "ri.PurchaseOrder.order-received-goods.GoodsReceipt",
           "objectTypeApiName": "GoodsReceipt",
           "status": "ACTIVE"
         },
         {
-          "apiName": "order",
+          "apiName": "repositoryAnchor",
           "cardinality": "ONE",
-          "displayName": "order",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ApprovalRequest.approval-request-for-order.PurchaseOrder",
-          "objectTypeApiName": "ApprovalRequest",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.purchase-order-supply-chain-to-repository-anchor.PurchaseOrder",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.purchase-order-supply-chain-to-canonical-parent.PurchaseOrder",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1709,7 +1968,7 @@
         "aliases": [],
         "apiName": "PurchaseOrder",
         "datasources": [],
-        "description": "A purchase order record representing a formal request to acquire goods or services from a supplier.",
+        "description": "A purchase order representing a procurement commitment to a supplier for goods or services.",
         "displayName": "Purchase Order",
         "icon": {
           "color": "#2D72D2",
@@ -1719,6 +1978,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.PurchaseOrder.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1803,12 +2074,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.PurchaseOrder.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "orderNumber": {
             "dataType": {
               "type": "string"
             },
             "displayName": "OrderNumber",
             "rid": "ri.PurchaseOrder.orderNumber",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.PurchaseOrder.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1873,7 +2168,7 @@
     "Supplier": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1882,20 +2177,19 @@
       },
       "linkTypes": [
         {
-          "apiName": "orders",
+          "apiName": "fulfillingOrders",
           "cardinality": "ONE",
-          "displayName": "orders",
+          "displayName": "fulfillingOrders",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.PurchaseOrder.purchase-order-assigned-to-supplier.Supplier",
+          "linkTypeRid": "ri.PurchaseOrder.order-fulfilled-by-supplier.Supplier",
           "objectTypeApiName": "PurchaseOrder",
           "status": "ACTIVE"
         },
         {
           "apiName": "registrations",
-          "cardinality": "ONE",
+          "cardinality": "MANY",
           "displayName": "registrations",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.SupplierRegistration.supplier-registration-creates-supplier.Supplier",
+          "linkTypeRid": "ri.Supplier.supplier-has-registration.SupplierRegistration",
           "objectTypeApiName": "SupplierRegistration",
           "status": "ACTIVE"
         }
@@ -1904,7 +2198,7 @@
         "aliases": [],
         "apiName": "Supplier",
         "datasources": [],
-        "description": "A registered external supplier entity that provides goods or services to the organization.",
+        "description": "A registered external supplier entity that can fulfill purchase orders.",
         "displayName": "Supplier",
         "icon": {
           "color": "#2D72D2",
@@ -1914,12 +2208,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "contactEmail": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ContactEmail",
-            "rid": "ri.Supplier.contactEmail",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Supplier.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "complianceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ComplianceStatus",
+            "rid": "ri.Supplier.complianceStatus",
             "status": {
               "type": "active"
             },
@@ -1986,12 +2292,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isActive": {
+          "isCompliant": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsActive",
-            "rid": "ri.Supplier.isActive",
+            "displayName": "IsCompliant",
+            "rid": "ri.Supplier.isCompliant",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Supplier.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -2004,6 +2322,18 @@
             },
             "displayName": "RegisteredAt",
             "rid": "ri.Supplier.registeredAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Supplier.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2068,7 +2398,7 @@
     "SupplierRegistration": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -2077,10 +2407,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "suppliers",
-          "cardinality": "MANY",
-          "displayName": "suppliers",
-          "linkTypeRid": "ri.SupplierRegistration.supplier-registration-creates-supplier.Supplier",
+          "apiName": "registeredSupplier",
+          "cardinality": "ONE",
+          "displayName": "registeredSupplier",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.Supplier.supplier-has-registration.SupplierRegistration",
           "objectTypeApiName": "Supplier",
           "status": "ACTIVE"
         }
@@ -2089,7 +2420,7 @@
         "aliases": [],
         "apiName": "SupplierRegistration",
         "datasources": [],
-        "description": "A registration record capturing the onboarding process for a new supplier into the supply chain.",
+        "description": "A registration record capturing the onboarding process for a new supplier.",
         "displayName": "Supplier Registration",
         "icon": {
           "color": "#2D72D2",
@@ -2099,12 +2430,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "complianceStatus": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ComplianceStatus",
-            "rid": "ri.SupplierRegistration.complianceStatus",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SupplierRegistration.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "contactEmail": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ContactEmail",
+            "rid": "ri.SupplierRegistration.contactEmail",
             "status": {
               "type": "active"
             },
@@ -2171,36 +2514,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isVerified": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsVerified",
-            "rid": "ri.SupplierRegistration.isVerified",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "registrationDate": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "RegistrationDate",
-            "rid": "ri.SupplierRegistration.registrationDate",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "taxIdNumber": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "TaxIdNumber",
-            "rid": "ri.SupplierRegistration.taxIdNumber",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SupplierRegistration.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "registrationNumber": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RegistrationNumber",
+            "rid": "ri.SupplierRegistration.registrationNumber",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SupplierRegistration.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "reviewStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ReviewStatus",
+            "rid": "ri.SupplierRegistration.reviewStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "submittedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "SubmittedAt",
+            "rid": "ri.SupplierRegistration.submittedAt",
             "status": {
               "type": "active"
             },
@@ -2237,54 +2604,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "purchaseOrderSupplyChainGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "purchaseOrderSupplyChainGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.purchase-order-supply-chain-to-repository-anchor.PurchaseOrder",
+          "objectTypeApiName": "PurchaseOrder",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "purchaseOrderSupplyChainDomainItems",
+          "cardinality": "MANY",
+          "displayName": "purchaseOrderSupplyChainDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.purchase-order-supply-chain-to-canonical-parent.PurchaseOrder",
+          "objectTypeApiName": "PurchaseOrder",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiPurchaseOrder",
-    "description": "Domain ontology for purchase order lifecycle management and supply chain coordination, covering order creation, approval, supplier registration, and goods receipt tracking.",
+    "description": "Governed ontology for purchase order lifecycle management covering order creation, approval, supplier registration, goods receipt, and compliance verification.",
     "displayName": "Purchase Order & Supply Chain Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-purchase-order-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

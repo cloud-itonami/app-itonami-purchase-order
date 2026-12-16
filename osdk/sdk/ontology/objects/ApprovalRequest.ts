@@ -17,30 +17,33 @@ import type {
 
 export namespace ApprovalRequest {
   export type PropertyKeys =
-    | 'approvedBy'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'decision'
-    | 'decisionAt'
+    | 'decidedAt'
+    | 'decisionStatus'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isUrgent'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'requestedBy'
+    | 'requestNumber'
+    | 'submittedAt'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly approvalRequests: PurchaseOrder.ObjectSet;
+    readonly relatedOrder: $SingleLinkAccessor<PurchaseOrder>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ApprovedBy'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly approvedBy: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -50,15 +53,15 @@ export namespace ApprovalRequest {
     /**
      *   property status: active
      *
-     *   display name: 'Decision'
+     *   display name: 'DecidedAt'
      */
-    readonly decision: $PropType['string'] | undefined;
+    readonly decidedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'DecisionAt'
+     *   display name: 'DecisionStatus'
      */
-    readonly decisionAt: $PropType['timestamp'] | undefined;
+    readonly decisionStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -86,15 +89,33 @@ export namespace ApprovalRequest {
     /**
      *   property status: active
      *
-     *   display name: 'IsUrgent'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isUrgent: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'RequestedBy'
      */
     readonly requestedBy: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RequestNumber'
+     */
+    readonly requestNumber: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SubmittedAt'
+     */
+    readonly submittedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +158,7 @@ export interface ApprovalRequest extends $ObjectTypeDefinition {
     strictProps: ApprovalRequest.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ApprovalRequest';
-    description: 'An approval workflow record that tracks the authorization state of a purchase order.';
+    description: 'An approval workflow request associated with a purchase order requiring authorization.';
     displayName: 'Approval Request';
     icon: {
       type: 'blueprint';
@@ -146,13 +167,13 @@ export interface ApprovalRequest extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      approvalRequests: $ObjectMetadata.Link<PurchaseOrder, true>;
+      relatedOrder: $ObjectMetadata.Link<PurchaseOrder, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -161,9 +182,9 @@ export interface ApprovalRequest extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ApprovedBy'
+       *   display name: 'CanonicalTargetId'
        */
-      approvedBy: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -173,15 +194,15 @@ export interface ApprovalRequest extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Decision'
+       *   display name: 'DecidedAt'
        */
-      decision: $PropertyDef<'string', 'nullable', 'single'>;
+      decidedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'DecisionAt'
+       *   display name: 'DecisionStatus'
        */
-      decisionAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      decisionStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,15 +230,33 @@ export interface ApprovalRequest extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsUrgent'
+       *   display name: 'OntologyVerificationState'
        */
-      isUrgent: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'RequestedBy'
        */
       requestedBy: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RequestNumber'
+       */
+      requestNumber: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SubmittedAt'
+       */
+      submittedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *

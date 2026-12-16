@@ -18,31 +18,40 @@ import type {
 
 export namespace Supplier {
   export type PropertyKeys =
-    | 'contactEmail'
+    | 'canonicalTargetId'
+    | 'complianceStatus'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
+    | 'isCompliant'
+    | 'ontologyVerificationState'
     | 'registeredAt'
+    | 'repositoryAnchorId'
     | 'supplierCode'
     | 'supplierName'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly orders: $SingleLinkAccessor<PurchaseOrder>;
-    readonly registrations: $SingleLinkAccessor<SupplierRegistration>;
+    readonly fulfillingOrders: $SingleLinkAccessor<PurchaseOrder>;
+    readonly registrations: SupplierRegistration.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ContactEmail'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly contactEmail: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ComplianceStatus'
+     */
+    readonly complianceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -76,15 +85,27 @@ export namespace Supplier {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'IsCompliant'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly isCompliant: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'RegisteredAt'
      */
     readonly registeredAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +160,7 @@ export interface Supplier extends $ObjectTypeDefinition {
     strictProps: Supplier.StrictProps;
     requiredProps: 'entityId';
     apiName: 'Supplier';
-    description: 'A registered external supplier entity that provides goods or services to the organization.';
+    description: 'A registered external supplier entity that can fulfill purchase orders.';
     displayName: 'Supplier';
     icon: {
       type: 'blueprint';
@@ -148,14 +169,14 @@ export interface Supplier extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      orders: $ObjectMetadata.Link<PurchaseOrder, false>;
-      registrations: $ObjectMetadata.Link<SupplierRegistration, false>;
+      fulfillingOrders: $ObjectMetadata.Link<PurchaseOrder, false>;
+      registrations: $ObjectMetadata.Link<SupplierRegistration, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -164,9 +185,15 @@ export interface Supplier extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ContactEmail'
+       *   display name: 'CanonicalTargetId'
        */
-      contactEmail: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ComplianceStatus'
+       */
+      complianceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -200,15 +227,27 @@ export interface Supplier extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'IsCompliant'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isCompliant: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'RegisteredAt'
        */
       registeredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

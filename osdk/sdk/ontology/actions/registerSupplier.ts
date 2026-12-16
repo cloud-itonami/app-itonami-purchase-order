@@ -11,10 +11,16 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace registerSupplier {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     contactEmail: {
       displayName: 'ContactEmail';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -47,29 +53,35 @@ export namespace registerSupplier {
       nullable: false;
       type: 'string';
     };
-    isActive: {
-      displayName: 'IsActive';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
-    registeredAt: {
-      displayName: 'RegisteredAt';
+    registrationNumber: {
+      displayName: 'RegistrationNumber';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
+      type: 'string';
+    };
+    reviewStatus: {
+      displayName: 'ReviewStatus';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    submittedAt: {
+      displayName: 'SubmittedAt';
+      multiplicity: false;
+      nullable: false;
       type: 'timestamp';
-    };
-    supplierCode: {
-      displayName: 'SupplierCode';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    supplierName: {
-      displayName: 'SupplierName';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,10 +98,12 @@ export namespace registerSupplier {
   };
 
   /**
-   * Registers a new supplier entity into the supply chain with compliance verification tracking.
+   * Registers a new supplier entity and initiates the compliance verification workflow.
    */
   export interface Params {
-    readonly contactEmail: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly contactEmail?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -101,13 +115,15 @@ export namespace registerSupplier {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly registeredAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly registrationNumber: ActionParam.PrimitiveType<'string'>;
 
-    readonly supplierCode: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly supplierName: ActionParam.PrimitiveType<'string'>;
+    readonly reviewStatus: ActionParam.PrimitiveType<'string'>;
+
+    readonly submittedAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +133,7 @@ export namespace registerSupplier {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Registers a new supplier entity into the supply chain with compliance verification tracking.
+     * Registers a new supplier entity and initiates the compliance verification workflow.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: registerSupplier.Params,
@@ -132,32 +148,34 @@ export namespace registerSupplier {
 }
 
 /**
- * Registers a new supplier entity into the supply chain with compliance verification tracking.
+ * Registers a new supplier entity and initiates the compliance verification workflow.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} contactEmail
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} [contactEmail]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
- * @param {ActionParam.PrimitiveType<"timestamp">} [registeredAt]
- * @param {ActionParam.PrimitiveType<"string">} supplierCode
- * @param {ActionParam.PrimitiveType<"string">} supplierName
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} registrationNumber
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} reviewStatus
+ * @param {ActionParam.PrimitiveType<"timestamp">} submittedAt
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface registerSupplier extends ActionDefinition<registerSupplier.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'registerSupplier';
-    description: 'Registers a new supplier entity into the supply chain with compliance verification tracking.';
+    description: 'Registers a new supplier entity and initiates the compliance verification workflow.';
     displayName: 'Register Supplier';
     modifiedEntities: {
-      Supplier: {
+      SupplierRegistration: {
         created: true;
         modified: false;
       };

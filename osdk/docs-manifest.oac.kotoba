@@ -1,0 +1,30 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-purchase-order
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.purchaseordersupplychain.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-purchase-order")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 3)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "MIGRATION-TODO.md")
+    (:md/role :doc)
+    (:md/bytes 1699)
+    (:md/sha256 "571ad61a35dfd99e09f4789afddd58ec6bd8d8a329507962fc53df1b2da209a8"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 12599)
+    (:md/sha256 "f8a592af34915e8a347f4bdca5056bd70631f8d73072023cbf91af2d94bdd199"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "docs/operator-quickstart.md")
+    (:md/role :doc)
+    (:md/bytes 14940)
+    (:md/sha256 "87a98ec9010dc29def7db4180bc2adc9f49d96aee7ee5d246b4938a2b02d798d"))
+
+)

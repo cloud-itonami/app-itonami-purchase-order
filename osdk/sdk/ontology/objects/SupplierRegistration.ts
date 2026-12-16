@@ -17,29 +17,38 @@ import type {
 
 export namespace SupplierRegistration {
   export type PropertyKeys =
-    | 'complianceStatus'
+    | 'canonicalTargetId'
+    | 'contactEmail'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isVerified'
-    | 'registrationDate'
-    | 'taxIdNumber'
+    | 'ontologyVerificationState'
+    | 'registrationNumber'
+    | 'repositoryAnchorId'
+    | 'reviewStatus'
+    | 'submittedAt'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly suppliers: Supplier.ObjectSet;
+    readonly registeredSupplier: $SingleLinkAccessor<Supplier>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ComplianceStatus'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly complianceStatus: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ContactEmail'
+     */
+    readonly contactEmail: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -73,21 +82,33 @@ export namespace SupplierRegistration {
     /**
      *   property status: active
      *
-     *   display name: 'IsVerified'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isVerified: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RegistrationDate'
+     *   display name: 'RegistrationNumber'
      */
-    readonly registrationDate: $PropType['timestamp'] | undefined;
+    readonly registrationNumber: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TaxIdNumber'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly taxIdNumber: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ReviewStatus'
+     */
+    readonly reviewStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SubmittedAt'
+     */
+    readonly submittedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +151,7 @@ export interface SupplierRegistration extends $ObjectTypeDefinition {
     strictProps: SupplierRegistration.StrictProps;
     requiredProps: 'entityId';
     apiName: 'SupplierRegistration';
-    description: 'A registration record capturing the onboarding process for a new supplier into the supply chain.';
+    description: 'A registration record capturing the onboarding process for a new supplier.';
     displayName: 'Supplier Registration';
     icon: {
       type: 'blueprint';
@@ -139,13 +160,13 @@ export interface SupplierRegistration extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      suppliers: $ObjectMetadata.Link<Supplier, true>;
+      registeredSupplier: $ObjectMetadata.Link<Supplier, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -154,9 +175,15 @@ export interface SupplierRegistration extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ComplianceStatus'
+       *   display name: 'CanonicalTargetId'
        */
-      complianceStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ContactEmail'
+       */
+      contactEmail: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -190,21 +217,33 @@ export interface SupplierRegistration extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsVerified'
+       *   display name: 'OntologyVerificationState'
        */
-      isVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegistrationDate'
+       *   display name: 'RegistrationNumber'
        */
-      registrationDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      registrationNumber: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TaxIdNumber'
+       *   display name: 'RepositoryAnchorId'
        */
-      taxIdNumber: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ReviewStatus'
+       */
+      reviewStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SubmittedAt'
+       */
+      submittedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *

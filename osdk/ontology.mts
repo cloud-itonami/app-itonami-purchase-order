@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-purchase-order under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,7 +128,7 @@ export const objPurchaseOrder = defineObject({
   apiName: "PurchaseOrder",
   displayName: "Purchase Order",
   pluralDisplayName: "Purchase Orders",
-  description: "A purchase order record representing a formal request to acquire goods or services from a supplier.",
+  description: "A purchase order representing a procurement commitment to a supplier for goods or services.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -95,34 +139,13 @@ export const objPurchaseOrder = defineObject({
     totalAmount: dbl(),
     currencyCode: str(),
     isApproved: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objSupplier = defineObject({
-  apiName: "Supplier",
-  displayName: "Supplier",
-  pluralDisplayName: "Suppliers",
-  description: "A registered external supplier entity that provides goods or services to the organization.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    supplierCode: str(),
-    supplierName: str(),
-    contactEmail: str(),
-    isActive: bool(),
-    registeredAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -132,7 +155,7 @@ export const objOrderLineItem = defineObject({
   apiName: "OrderLineItem",
   displayName: "Order Line Item",
   pluralDisplayName: "Order Line Items",
-  description: "An individual line item within a purchase order, specifying a particular product or service with quantity and pricing.",
+  description: "A single line item within a purchase order specifying quantity, unit price, and product details.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -143,58 +166,40 @@ export const objOrderLineItem = defineObject({
     quantity: int(),
     unitPrice: dbl(),
     lineTotal: dbl(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objGoodsReceipt = defineObject({
-  apiName: "GoodsReceipt",
-  displayName: "Goods Receipt",
-  pluralDisplayName: "Goods Receipts",
-  description: "A record documenting the receipt of goods from a supplier against a purchase order.",
+export const objSupplier = defineObject({
+  apiName: "Supplier",
+  displayName: "Supplier",
+  pluralDisplayName: "Suppliers",
+  description: "A registered external supplier entity that can fulfill purchase orders.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    receiptNumber: str(),
-    receivedAt: ts(),
-    receivedQuantity: int(),
-    isComplete: bool(),
-    inspectionResult: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objApprovalRequest = defineObject({
-  apiName: "ApprovalRequest",
-  displayName: "Approval Request",
-  pluralDisplayName: "Approval Requests",
-  description: "An approval workflow record that tracks the authorization state of a purchase order.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    requestedBy: str(),
-    approvedBy: str(),
-    decision: str(),
-    decisionAt: ts(),
-    isUrgent: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    supplierName: str(),
+    supplierCode: str(),
+    complianceStatus: str(),
+    isCompliant: bool(),
+    registeredAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -204,27 +209,83 @@ export const objSupplierRegistration = defineObject({
   apiName: "SupplierRegistration",
   displayName: "Supplier Registration",
   pluralDisplayName: "Supplier Registrations",
-  description: "A registration record capturing the onboarding process for a new supplier into the supply chain.",
+  description: "A registration record capturing the onboarding process for a new supplier.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    registrationDate: ts(),
-    complianceStatus: str(),
-    taxIdNumber: str(),
-    isVerified: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    registrationNumber: str(),
+    submittedAt: ts(),
+    reviewStatus: str(),
+    contactEmail: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkPurchaseOrderContainsLineItem = defineLink({
-  apiName: "purchaseOrderContainsLineItem",
+export const objApprovalRequest = defineObject({
+  apiName: "ApprovalRequest",
+  displayName: "Approval Request",
+  pluralDisplayName: "Approval Requests",
+  description: "An approval workflow request associated with a purchase order requiring authorization.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    requestNumber: str(),
+    requestedBy: str(),
+    decisionStatus: str(),
+    submittedAt: ts(),
+    decidedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objGoodsReceipt = defineObject({
+  apiName: "GoodsReceipt",
+  displayName: "Goods Receipt",
+  pluralDisplayName: "Goods Receipts",
+  description: "A record documenting the receipt of goods against a purchase order.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    receiptNumber: str(),
+    receivedAt: ts(),
+    quantityReceived: int(),
+    isComplete: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const linkOrderContainsLineItem = defineLink({
+  apiName: "orderContainsLineItem",
   one: {
     object: objPurchaseOrder,
     metadata: {
@@ -246,33 +307,10 @@ export const linkPurchaseOrderContainsLineItem = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkPurchaseOrderAssignedToSupplier = defineLink({
-  apiName: "purchaseOrderAssignedToSupplier",
+export const linkOrderFulfilledBySupplier = defineLink({
+  apiName: "orderFulfilledBySupplier",
   one: {
     object: objPurchaseOrder,
-    metadata: {
-      apiName: "suppliers",
-      displayName: "suppliers",
-      pluralDisplayName: "suppliers",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objSupplier,
-    metadata: {
-      apiName: "orders",
-      displayName: "orders",
-      pluralDisplayName: "orders",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkGoodsReceiptFulfillsOrder = defineLink({
-  apiName: "goodsReceiptFulfillsOrder",
-  one: {
-    object: objGoodsReceipt,
     metadata: {
       apiName: "fulfilledOrders",
       displayName: "fulfilledOrders",
@@ -281,21 +319,21 @@ export const linkGoodsReceiptFulfillsOrder = defineLink({
     },
   },
   toMany: {
-    object: objPurchaseOrder,
+    object: objSupplier,
     metadata: {
-      apiName: "receipts",
-      displayName: "receipts",
-      pluralDisplayName: "receipts",
+      apiName: "fulfillingOrders",
+      displayName: "fulfillingOrders",
+      pluralDisplayName: "fulfillingOrders",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkApprovalRequestForOrder = defineLink({
-  apiName: "approvalRequestForOrder",
+export const linkOrderHasApprovalRequest = defineLink({
+  apiName: "orderHasApprovalRequest",
   one: {
-    object: objApprovalRequest,
+    object: objPurchaseOrder,
     metadata: {
       apiName: "approvalRequests",
       displayName: "approvalRequests",
@@ -304,29 +342,20 @@ export const linkApprovalRequestForOrder = defineLink({
     },
   },
   toMany: {
-    object: objPurchaseOrder,
+    object: objApprovalRequest,
     metadata: {
-      apiName: "order",
-      displayName: "order",
-      pluralDisplayName: "order",
+      apiName: "relatedOrder",
+      displayName: "relatedOrder",
+      pluralDisplayName: "relatedOrder",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkSupplierRegistrationCreatesSupplier = defineLink({
-  apiName: "supplierRegistrationCreatesSupplier",
+export const linkSupplierHasRegistration = defineLink({
+  apiName: "supplierHasRegistration",
   one: {
-    object: objSupplierRegistration,
-    metadata: {
-      apiName: "suppliers",
-      displayName: "suppliers",
-      pluralDisplayName: "suppliers",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
     object: objSupplier,
     metadata: {
       apiName: "registrations",
@@ -335,14 +364,92 @@ export const linkSupplierRegistrationCreatesSupplier = defineLink({
       visibility: "NORMAL",
     },
   },
+  toMany: {
+    object: objSupplierRegistration,
+    metadata: {
+      apiName: "registeredSupplier",
+      displayName: "registeredSupplier",
+      pluralDisplayName: "registeredSupplier",
+      visibility: "NORMAL",
+    },
+  },
   manyForeignKeyProperty: "entityId",
+});
+
+export const linkOrderReceivedGoods = defineLink({
+  apiName: "orderReceivedGoods",
+  one: {
+    object: objPurchaseOrder,
+    metadata: {
+      apiName: "goodsReceipts",
+      displayName: "goodsReceipts",
+      pluralDisplayName: "goodsReceipts",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objGoodsReceipt,
+    metadata: {
+      apiName: "sourceOrder",
+      displayName: "sourceOrder",
+      pluralDisplayName: "sourceOrder",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "purchaseOrderSupplyChainToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "purchaseOrderSupplyChainGovernedRecords",
+      displayName: "purchaseOrderSupplyChainGovernedRecords",
+      pluralDisplayName: "purchaseOrderSupplyChainGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objPurchaseOrder,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "purchaseOrderSupplyChainToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "purchaseOrderSupplyChainDomainItems",
+      displayName: "purchaseOrderSupplyChainDomainItems",
+      pluralDisplayName: "purchaseOrderSupplyChainDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objPurchaseOrder,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
 export const actionCreatePurchaseOrder = defineCreateObjectAction({
   objectType: objPurchaseOrder,
   apiName: "create-purchase-order",
   displayName: "Create Purchase Order",
-  description: "Creates a new purchase order record with initial draft status and assigns line items.",
+  description: "Creates a new purchase order with initial line items and sets status to draft.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
@@ -357,11 +464,30 @@ export const actionCreatePurchaseOrder = defineCreateObjectAction({
   },
 });
 
+export const actionSubmitApprovalRequest = defineCreateObjectAction({
+  objectType: objApprovalRequest,
+  apiName: "submit-approval-request",
+  displayName: "Submit Approval Request",
+  description: "Submits an approval request for a purchase order requiring authorization from a designated approver.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    requestNumber: reqStr(),
+    requestedBy: reqStr(),
+    decisionStatus: reqStr(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
 export const actionApprovePurchaseOrder = defineCreateObjectAction({
   objectType: objPurchaseOrder,
   apiName: "approve-purchase-order",
   displayName: "Approve Purchase Order",
-  description: "Transitions a purchase order from pending-approval to approved status, recording the approver identity.",
+  description: "Approves a purchase order that has a pending approval request, transitioning its status to approved.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
@@ -377,16 +503,35 @@ export const actionApprovePurchaseOrder = defineCreateObjectAction({
 });
 
 export const actionRegisterSupplier = defineCreateObjectAction({
-  objectType: objSupplier,
+  objectType: objSupplierRegistration,
   apiName: "register-supplier",
   displayName: "Register Supplier",
-  description: "Registers a new supplier entity into the supply chain with compliance verification tracking.",
+  description: "Registers a new supplier entity and initiates the compliance verification workflow.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    supplierCode: reqStr(),
+    registrationNumber: reqStr(),
+    submittedAt: reqTs(),
+    reviewStatus: reqStr(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionVerifySupplierCompliance = defineCreateObjectAction({
+  objectType: objSupplier,
+  apiName: "verify-supplier-compliance",
+  displayName: "Verify Supplier Compliance",
+  description: "Executes compliance verification checks against a registered supplier and updates compliance status.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
     supplierName: reqStr(),
-    contactEmail: reqStr(),
+    supplierCode: reqStr(),
+    complianceStatus: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -399,51 +544,13 @@ export const actionRecordGoodsReceipt = defineCreateObjectAction({
   objectType: objGoodsReceipt,
   apiName: "record-goods-receipt",
   displayName: "Record Goods Receipt",
-  description: "Logs the physical receipt of goods against a purchase order, including quantity and inspection results.",
+  description: "Records the receipt of goods against a purchase order, updating fulfillment tracking.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     receiptNumber: reqStr(),
     receivedAt: reqTs(),
-    receivedQuantity: reqInt(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionSubmitApprovalRequest = defineCreateObjectAction({
-  objectType: objApprovalRequest,
-  apiName: "submit-approval-request",
-  displayName: "Submit Approval Request",
-  description: "Submits a purchase order for approval workflow, routing it to the designated approver.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    requestedBy: reqStr(),
-    approvedBy: reqStr(),
-    decision: reqStr(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionVerifySupplierCompliance = defineCreateObjectAction({
-  objectType: objSupplierRegistration,
-  apiName: "verify-supplier-compliance",
-  displayName: "Verify Supplier Compliance",
-  description: "Initiates or completes the compliance verification process for a supplier registration.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    registrationDate: reqTs(),
-    complianceStatus: reqStr(),
-    taxIdNumber: reqStr(),
+    quantityReceived: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

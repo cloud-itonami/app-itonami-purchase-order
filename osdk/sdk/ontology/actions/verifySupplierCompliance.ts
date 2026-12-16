@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace verifySupplierCompliance {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     complianceStatus: {
       displayName: 'ComplianceStatus';
       multiplicity: false;
@@ -47,20 +53,38 @@ export namespace verifySupplierCompliance {
       nullable: false;
       type: 'string';
     };
-    isVerified: {
-      displayName: 'IsVerified';
+    isCompliant: {
+      displayName: 'IsCompliant';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
     };
-    registrationDate: {
-      displayName: 'RegistrationDate';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'string';
+    };
+    registeredAt: {
+      displayName: 'RegisteredAt';
+      multiplicity: false;
+      nullable: true;
       type: 'timestamp';
     };
-    taxIdNumber: {
-      displayName: 'TaxIdNumber';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    supplierCode: {
+      displayName: 'SupplierCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    supplierName: {
+      displayName: 'SupplierName';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -80,9 +104,11 @@ export namespace verifySupplierCompliance {
   };
 
   /**
-   * Initiates or completes the compliance verification process for a supplier registration.
+   * Executes compliance verification checks against a registered supplier and updates compliance status.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly complianceStatus: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
@@ -95,11 +121,17 @@ export namespace verifySupplierCompliance {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isVerified?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isCompliant?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly registrationDate: ActionParam.PrimitiveType<'timestamp'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly taxIdNumber: ActionParam.PrimitiveType<'string'>;
+    readonly registeredAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly supplierCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly supplierName: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +141,7 @@ export namespace verifySupplierCompliance {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Initiates or completes the compliance verification process for a supplier registration.
+     * Executes compliance verification checks against a registered supplier and updates compliance status.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: verifySupplierCompliance.Params,
@@ -124,31 +156,35 @@ export namespace verifySupplierCompliance {
 }
 
 /**
- * Initiates or completes the compliance verification process for a supplier registration.
+ * Executes compliance verification checks against a registered supplier and updates compliance status.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"string">} complianceStatus
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isVerified]
- * @param {ActionParam.PrimitiveType<"timestamp">} registrationDate
- * @param {ActionParam.PrimitiveType<"string">} taxIdNumber
+ * @param {ActionParam.PrimitiveType<"boolean">} [isCompliant]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [registeredAt]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} supplierCode
+ * @param {ActionParam.PrimitiveType<"string">} supplierName
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface verifySupplierCompliance extends ActionDefinition<verifySupplierCompliance.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'verifySupplierCompliance';
-    description: 'Initiates or completes the compliance verification process for a supplier registration.';
+    description: 'Executes compliance verification checks against a registered supplier and updates compliance status.';
     displayName: 'Verify Supplier Compliance';
     modifiedEntities: {
-      SupplierRegistration: {
+      Supplier: {
         created: true;
         modified: false;
       };

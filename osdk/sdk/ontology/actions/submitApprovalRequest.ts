@@ -11,10 +11,10 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace submitApprovalRequest {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    approvedBy: {
-      displayName: 'ApprovedBy';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -23,17 +23,17 @@ export namespace submitApprovalRequest {
       nullable: false;
       type: 'timestamp';
     };
-    decision: {
-      displayName: 'Decision';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    decisionAt: {
-      displayName: 'DecisionAt';
+    decidedAt: {
+      displayName: 'DecidedAt';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
+    };
+    decisionStatus: {
+      displayName: 'DecisionStatus';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -59,17 +59,35 @@ export namespace submitApprovalRequest {
       nullable: false;
       type: 'string';
     };
-    isUrgent: {
-      displayName: 'IsUrgent';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     requestedBy: {
       displayName: 'RequestedBy';
       multiplicity: false;
       nullable: false;
       type: 'string';
+    };
+    requestNumber: {
+      displayName: 'RequestNumber';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    submittedAt: {
+      displayName: 'SubmittedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,16 +104,16 @@ export namespace submitApprovalRequest {
   };
 
   /**
-   * Submits a purchase order for approval workflow, routing it to the designated approver.
+   * Submits an approval request for a purchase order requiring authorization from a designated approver.
    */
   export interface Params {
-    readonly approvedBy: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly decision: ActionParam.PrimitiveType<'string'>;
+    readonly decidedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly decisionAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly decisionStatus: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -105,9 +123,15 @@ export namespace submitApprovalRequest {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isUrgent?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly requestedBy: ActionParam.PrimitiveType<'string'>;
+
+    readonly requestNumber: ActionParam.PrimitiveType<'string'>;
+
+    readonly submittedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace submitApprovalRequest {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Submits a purchase order for approval workflow, routing it to the designated approver.
+     * Submits an approval request for a purchase order requiring authorization from a designated approver.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: submitApprovalRequest.Params,
@@ -132,29 +156,32 @@ export namespace submitApprovalRequest {
 }
 
 /**
- * Submits a purchase order for approval workflow, routing it to the designated approver.
+ * Submits an approval request for a purchase order requiring authorization from a designated approver.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} approvedBy
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} decision
- * @param {ActionParam.PrimitiveType<"timestamp">} [decisionAt]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [decidedAt]
+ * @param {ActionParam.PrimitiveType<"string">} decisionStatus
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isUrgent]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} requestedBy
+ * @param {ActionParam.PrimitiveType<"string">} requestNumber
+ * @param {ActionParam.PrimitiveType<"timestamp">} [submittedAt]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface submitApprovalRequest extends ActionDefinition<submitApprovalRequest.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'submitApprovalRequest';
-    description: 'Submits a purchase order for approval workflow, routing it to the designated approver.';
+    description: 'Submits an approval request for a purchase order requiring authorization from a designated approver.';
     displayName: 'Submit Approval Request';
     modifiedEntities: {
       ApprovalRequest: {
