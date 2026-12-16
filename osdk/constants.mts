@@ -3,8 +3,30 @@ export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami
 export const ONTOLOGY_NAMESPACE = "cloud.itonami.purchaseordersupplychain" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiPurchaseOrder" as const;
 export const ONTOLOGY_DISPLAY_NAME = "Purchase Order & Supply Chain Ontology" as const;
-export const ONTOLOGY_SUMMARY = "Domain ontology for purchase order lifecycle management and supply chain coordination, covering order creation, approval, supplier registration, and goods receipt tracking." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
+export const ONTOLOGY_SUMMARY = "Governed ontology for purchase order lifecycle management covering order creation, approval, supplier registration, goods receipt, and compliance verification." as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "hypothesis" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.SekaiShushuDomain" as const;
+export const CANONICAL_PARENT_INTERFACE = "gov.DomainGovernedArtifact" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.SekaiShushuDomain)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "purchaseOrderSupplyChainToRepositoryAnchor",
+    "fromObject": "PurchaseOrder",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "purchaseOrderSupplyChainToCanonicalParent",
+    "fromObject": "PurchaseOrder",
+    "targetObject": "oac.SekaiShushuDomain",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 3 as const;
 export const SDK_PACKAGE_NAME = "@itonami/purchase-order-supply-chain-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
@@ -18,15 +40,19 @@ export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
   "PurchaseOrder": "entityId",
-  "Supplier": "entityId",
   "OrderLineItem": "entityId",
-  "GoodsReceipt": "entityId",
+  "Supplier": "entityId",
+  "SupplierRegistration": "entityId",
   "ApprovalRequest": "entityId",
-  "SupplierRegistration": "entityId"
+  "GoodsReceipt": "entityId"
 } as const;
 export const ACTION_BINDINGS = {
   "create-purchase-order": {
     "objectType": "PurchaseOrder",
+    "primaryKey": "entityId"
+  },
+  "submit-approval-request": {
+    "objectType": "ApprovalRequest",
     "primaryKey": "entityId"
   },
   "approve-purchase-order": {
@@ -34,19 +60,15 @@ export const ACTION_BINDINGS = {
     "primaryKey": "entityId"
   },
   "register-supplier": {
+    "objectType": "SupplierRegistration",
+    "primaryKey": "entityId"
+  },
+  "verify-supplier-compliance": {
     "objectType": "Supplier",
     "primaryKey": "entityId"
   },
   "record-goods-receipt": {
     "objectType": "GoodsReceipt",
-    "primaryKey": "entityId"
-  },
-  "submit-approval-request": {
-    "objectType": "ApprovalRequest",
-    "primaryKey": "entityId"
-  },
-  "verify-supplier-compliance": {
-    "objectType": "SupplierRegistration",
     "primaryKey": "entityId"
   }
 } as const;

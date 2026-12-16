@@ -14,6 +14,8 @@ export * as $Interfaces from './ontology/interfaces.js';
 export {
   ApprovalRequest,
   GoodsReceipt,
+  RepositoryAnchor,
+  SekaiShushuDomain,
   OrderLineItem,
   PurchaseOrder,
   Supplier,

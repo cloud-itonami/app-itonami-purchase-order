@@ -17,6 +17,7 @@ import type {
 
 export namespace OrderLineItem {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
@@ -24,8 +25,10 @@ export namespace OrderLineItem {
     | 'governanceStatus'
     | 'lineNumber'
     | 'lineTotal'
+    | 'ontologyVerificationState'
     | 'productName'
     | 'quantity'
+    | 'repositoryAnchorId'
     | 'unitPrice'
     | 'updatedAt'
     | 'validationDigest';
@@ -35,6 +38,12 @@ export namespace OrderLineItem {
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -80,6 +89,12 @@ export namespace OrderLineItem {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'ProductName'
      */
     readonly productName: $PropType['string'] | undefined;
@@ -89,6 +104,12 @@ export namespace OrderLineItem {
      *   display name: 'Quantity'
      */
     readonly quantity: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +158,7 @@ export interface OrderLineItem extends $ObjectTypeDefinition {
     strictProps: OrderLineItem.StrictProps;
     requiredProps: 'entityId';
     apiName: 'OrderLineItem';
-    description: 'An individual line item within a purchase order, specifying a particular product or service with quantity and pricing.';
+    description: 'A single line item within a purchase order specifying quantity, unit price, and product details.';
     displayName: 'Order Line Item';
     icon: {
       type: 'blueprint';
@@ -146,10 +167,10 @@ export interface OrderLineItem extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       parentOrder: $ObjectMetadata.Link<PurchaseOrder, false>;
@@ -158,6 +179,12 @@ export interface OrderLineItem extends $ObjectTypeDefinition {
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,6 +230,12 @@ export interface OrderLineItem extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ProductName'
        */
       productName: $PropertyDef<'string', 'nullable', 'single'>;
@@ -212,6 +245,12 @@ export interface OrderLineItem extends $ObjectTypeDefinition {
        *   display name: 'Quantity'
        */
       quantity: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

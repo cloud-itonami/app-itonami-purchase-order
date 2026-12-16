@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace createPurchaseOrder {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -53,10 +59,22 @@ export namespace createPurchaseOrder {
       nullable: true;
       type: 'boolean';
     };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     orderNumber: {
       displayName: 'OrderNumber';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     status: {
@@ -86,9 +104,11 @@ export namespace createPurchaseOrder {
   };
 
   /**
-   * Creates a new purchase order record with initial draft status and assigns line items.
+   * Creates a new purchase order with initial line items and sets status to draft.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly currencyCode?: ActionParam.PrimitiveType<'string'> | null;
@@ -103,7 +123,11 @@ export namespace createPurchaseOrder {
 
     readonly isApproved?: ActionParam.PrimitiveType<'boolean'> | null;
 
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly orderNumber: ActionParam.PrimitiveType<'string'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly status: ActionParam.PrimitiveType<'string'>;
 
@@ -117,7 +141,7 @@ export namespace createPurchaseOrder {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Creates a new purchase order record with initial draft status and assigns line items.
+     * Creates a new purchase order with initial line items and sets status to draft.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: createPurchaseOrder.Params,
@@ -132,12 +156,13 @@ export namespace createPurchaseOrder {
 }
 
 /**
- * Creates a new purchase order record with initial draft status and assigns line items.
+ * Creates a new purchase order with initial line items and sets status to draft.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"string">} [currencyCode]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
@@ -145,7 +170,9 @@ export namespace createPurchaseOrder {
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} [isApproved]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"string">} orderNumber
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} status
  * @param {ActionParam.PrimitiveType<"double">} totalAmount
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
@@ -154,7 +181,7 @@ export namespace createPurchaseOrder {
 export interface createPurchaseOrder extends ActionDefinition<createPurchaseOrder.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'createPurchaseOrder';
-    description: 'Creates a new purchase order record with initial draft status and assigns line items.';
+    description: 'Creates a new purchase order with initial line items and sets status to draft.';
     displayName: 'Create Purchase Order';
     modifiedEntities: {
       PurchaseOrder: {

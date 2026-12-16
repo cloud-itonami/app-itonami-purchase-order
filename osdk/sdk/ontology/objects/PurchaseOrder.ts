@@ -3,8 +3,10 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { OrderLineItem } from './OrderLineItem.js';
 import type { Supplier } from './Supplier.js';
-import type { GoodsReceipt } from './GoodsReceipt.js';
 import type { ApprovalRequest } from './ApprovalRequest.js';
+import type { GoodsReceipt } from './GoodsReceipt.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -20,6 +22,7 @@ import type {
 
 export namespace PurchaseOrder {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'currencyCode'
     | 'egressPermitted'
@@ -27,20 +30,30 @@ export namespace PurchaseOrder {
     | 'executionMode'
     | 'governanceStatus'
     | 'isApproved'
+    | 'ontologyVerificationState'
     | 'orderNumber'
+    | 'repositoryAnchorId'
     | 'status'
     | 'totalAmount'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
+    readonly approvalRequests: ApprovalRequest.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly fulfilledOrders: Supplier.ObjectSet;
+    readonly goodsReceipts: GoodsReceipt.ObjectSet;
     readonly lineItems: OrderLineItem.ObjectSet;
-    readonly order: $SingleLinkAccessor<ApprovalRequest>;
-    readonly receipts: $SingleLinkAccessor<GoodsReceipt>;
-    readonly suppliers: Supplier.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -86,9 +99,21 @@ export namespace PurchaseOrder {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'OrderNumber'
      */
     readonly orderNumber: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -143,7 +168,7 @@ export interface PurchaseOrder extends $ObjectTypeDefinition {
     strictProps: PurchaseOrder.StrictProps;
     requiredProps: 'entityId';
     apiName: 'PurchaseOrder';
-    description: 'A purchase order record representing a formal request to acquire goods or services from a supplier.';
+    description: 'A purchase order representing a procurement commitment to a supplier for goods or services.';
     displayName: 'Purchase Order';
     icon: {
       type: 'blueprint';
@@ -152,21 +177,29 @@ export interface PurchaseOrder extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      approvalRequests: $ObjectMetadata.Link<ApprovalRequest, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      fulfilledOrders: $ObjectMetadata.Link<Supplier, true>;
+      goodsReceipts: $ObjectMetadata.Link<GoodsReceipt, true>;
       lineItems: $ObjectMetadata.Link<OrderLineItem, true>;
-      order: $ObjectMetadata.Link<ApprovalRequest, false>;
-      receipts: $ObjectMetadata.Link<GoodsReceipt, false>;
-      suppliers: $ObjectMetadata.Link<Supplier, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -212,9 +245,21 @@ export interface PurchaseOrder extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'OrderNumber'
        */
       orderNumber: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
